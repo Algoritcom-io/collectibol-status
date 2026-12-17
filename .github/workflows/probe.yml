@@ -1,0 +1,49 @@
+name: Probe
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Secrets y token de escritura solo con el código de main (un dispatch desde otra rama ejecutaría código sin review).
+    if: github.ref == 'refs/heads/main'
+    # Los secrets viven en el environment status-probe. deployment:false evita crear un registro de
+    # deployment por ejecución (cada 5 min). Ver docs/SETUP.md.
+    environment:
+      name: status-probe
+      deployment: false
+    steps:
+      - uses: actions/checkout@v4
+      # Estado y acumulados entre pasadas sin commit. Si expira o se pierde, se parte de la rama de datos.
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .status-cache
+          key: status-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: status-state-
+      - name: Probe
+        env:
+          API_HEALTH_URL: ${{ secrets.API_HEALTH_URL }}
+          WS_HEALTH_URL: ${{ secrets.WS_HEALTH_URL }}
+          CDN_PROBE_URL: ${{ secrets.CDN_PROBE_URL }}
+          WEB_URL: ${{ secrets.WEB_URL }}
+        run: bash scripts/probe.sh "$RUNNER_TEMP/probe.tsv"
+      - name: Publish (rama status-data)
+        run: bash scripts/publish.sh "$RUNNER_TEMP/probe.tsv"
+      - name: Save state
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: .status-cache
+          key: status-state-${{ github.run_id }}-${{ github.run_attempt }}
