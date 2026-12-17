@@ -18,6 +18,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      # Estado y acumulados entre pasadas sin commit. Si expira o se pierde, se parte de la rama de datos.
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .status-cache
+          key: status-state-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: status-state-
       - name: Probe
         env:
           API_HEALTH_URL: ${{ secrets.API_HEALTH_URL }}
@@ -25,5 +32,11 @@ jobs:
           CDN_PROBE_URL: ${{ secrets.CDN_PROBE_URL }}
           WEB_URL: ${{ secrets.WEB_URL }}
         run: bash scripts/probe.sh "$RUNNER_TEMP/probe.tsv"
-      - name: Publish
+      - name: Publish (rama status-data)
         run: bash scripts/publish.sh "$RUNNER_TEMP/probe.tsv"
+      - name: Save state
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: .status-cache
+          key: status-state-${{ github.run_id }}-${{ github.run_attempt }}

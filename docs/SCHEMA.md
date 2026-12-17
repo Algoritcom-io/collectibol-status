@@ -1,6 +1,19 @@
 # Contrato v1
 
-Ficheros públicos en `status/v1/`. Solo IDs lógicos: `api`, `realtime`, `cdn`, `web`.
+## Dónde viven los datos
+- Rama `main`: solo código y workflows (cambios por PR con review). **No contiene datos**.
+- Rama `status-data`: solo datos (`status/v1/*.json` y `status/internal/state.json`). Es la única fuente de verdad. La escribe el bot de las sondas; los incidentes manuales llegan como PR contra `status-data`.
+- Si `status-data` no existe, la primera pasada la crea huérfana (sin historia común con `main`) con los ficheros que genera el agregador: `status.json`, `history.json`, `incidents.json`, `overrides.json` (vacío) y el estado interno. No hay semilla en `main`.
+- URL de lectura para consumidores (formato genérico):
+  `https://raw.githubusercontent.com/<org>/<repo>/status-data/status/v1/status.json` (idem `history.json`, `incidents.json`).
+
+## Publicar un incidente manual
+1. Crear una rama desde `status-data` (no desde `main`) y editar `status/v1/incidents.json` (o `overrides.json`).
+2. Abrir un PR con base `status-data`; el bot reintenta sobre lo que haya en la rama si hay carrera, así que no se pierde la edición.
+3. Para que el agregador deje de gestionar un incidente automático: `source` a `"manual"` (ver más abajo). Un cambio en incidentes cuenta como cambio material y se refleja en el siguiente ciclo del bot.
+
+## Contrato v1
+Ficheros públicos en `status/v1/` de la rama `status-data`. Solo IDs lógicos: `api`, `realtime`, `cdn`, `web`.
 Los nombres visibles se resuelven por i18n en el consumidor (no vienen en `status.json`/`history.json`).
 Todas las fechas son UTC (ISO 8601, sufijo `Z`).
 
@@ -98,6 +111,7 @@ Todo lo demás es de las personas y no se toca: `title`, campos añadidos (p. ej
 | Regla | Valor |
 |---|---|
 | Frecuencia de sonda | cada 5 min (cron de GitHub; con jitter) |
+| Commits a `status-data` | al momento ante cambio material (estado publicado de algún servicio, `overall`, incidente abierto/actualizado/resuelto, efecto de un override); sin cambio, 1 cada ~15 min (≈96/día como máximo en régimen normal) |
 | Sonda | timeout 10 s, hasta 3 intentos, 2 s de pausa |
 | `outage` / incidente | 3 fallos consecutivos (~15 min) |
 | `degraded` / incidente | 3 respuestas degradadas consecutivas (503 del deep health) |
@@ -109,4 +123,9 @@ Todo lo demás es de las personas y no se toca: `title`, campos añadidos (p. ej
 Sonda: `api` y `realtime` → 200 = ok, 503 = degraded, otro/fallo = down. `cdn` → HEAD con cache-busting, 2xx = ok. `web` → GET de la home, 2xx = ok. Sonda sin configurar = `unknown` (no cuenta como caída).
 
 ## Fichero interno
-`status/internal/state.json` es estado del agregador (rachas, incidente vinculado, muestras de latencia del día). No es parte del contrato y no debe consumirse ni editarse a mano.
+`status/internal/state.json` es estado del agregador (rachas, incidente vinculado, muestras de latencia del día, huella del último commit). No es parte del contrato y no debe consumirse ni editarse a mano.
+
+### Pasadas sin commit
+Las pasadas sin cambio material no commitean. Sus rachas de fallos y muestras (`ok`/`total`/p95 del día) se acumulan en `actions/cache` (`state.json` + `history.json`) y entran en la rama en el siguiente commit. Por eso `generatedAt` de `status.json` puede tener hasta ~15-20 min de antigüedad en condiciones normales (el umbral de obsoleto del consumidor, 30 min, lo cubre).
+- Se usa la caché solo si su `updatedAt` es posterior al de la rama; si falta, expiró o está corrupta, se parte de la rama: se pierden como mucho las muestras de las últimas pasadas sin commit y la detección de una caída puede retrasarse, pero no se abre ni cierra un incidente erróneamente (todo cambio de incidente se commitea al momento).
+- La caché solo se actualiza si la pasada terminó bien (publicación o decisión de no commitear confirmada).
