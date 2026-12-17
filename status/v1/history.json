@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "days": 90,
+  "services": {
+    "api": [],
+    "realtime": [],
+    "cdn": [],
+    "web": []
+  }
+}

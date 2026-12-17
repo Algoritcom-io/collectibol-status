@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T14:37:10Z",
+  "overall": "unknown",
+  "groups": [
+    {
+      "id": "platform",
+      "services": [
+        {
+          "id": "api",
+          "status": "unknown",
+          "since": "2026-12-17T14:37:10Z"
+        },
+        {
+          "id": "realtime",
+          "status": "unknown",
+          "since": "2026-12-17T14:37:10Z"
+        },
+        {
+          "id": "cdn",
+          "status": "unknown",
+          "since": "2026-12-17T14:37:10Z"
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "services": [
+        {
+          "id": "web",
+          "status": "unknown",
+          "since": "2026-12-17T14:37:10Z"
+        }
+      ]
+    }
+  ]
+}
