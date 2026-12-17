@@ -13,7 +13,7 @@ const STATE_FILE = path.join(ROOT, 'internal', 'state.json');
 const CACHE_DIR = process.env.STATUS_CACHE_DIR || '';
 const NOW = process.env.STATUS_NOW ? new Date(process.env.STATUS_NOW) : new Date();
 
-// Umbrales (documentados en status/v1/SCHEMA.md)
+// Umbrales (documentados en docs/SCHEMA.md)
 const DOWN_AFTER = 3; // fallos consecutivos -> outage
 const DEGRADED_AFTER = 3; // respuestas degradadas consecutivas -> degraded
 const RECOVER_AFTER = 2; // OK consecutivos para cerrar

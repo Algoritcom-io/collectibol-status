@@ -16,6 +16,8 @@ jobs:
   probe:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    # Secrets y token de escritura solo con el código de main (un dispatch desde otra rama ejecutaría código sin review).
+    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
       # Estado y acumulados entre pasadas sin commit. Si expira o se pierde, se parte de la rama de datos.
