@@ -1,13 +1,16 @@
 #!/usr/bin/env node
 // Agregador de estado. Sin dependencias (Node >= 20).
 // Uso: node scripts/aggregate.mjs <probe.tsv>
-// Entorno opcional (tests): STATUS_ROOT (def. "status"), STATUS_NOW (ISO).
+// Entorno opcional: STATUS_ROOT (def. "status"; en CI apunta al checkout de la rama de datos),
+// STATUS_NOW (ISO, tests), STATUS_CACHE_DIR (estado/histórico acumulados entre pasadas sin commit),
+// STATUS_DECISION_FILE (recibe "commit <motivo>" o "skip" para que publish.sh decida si commitea).
 import fs from 'node:fs';
 import path from 'node:path';
 
 const ROOT = process.env.STATUS_ROOT || 'status';
 const V1 = path.join(ROOT, 'v1');
 const STATE_FILE = path.join(ROOT, 'internal', 'state.json');
+const CACHE_DIR = process.env.STATUS_CACHE_DIR || '';
 const NOW = process.env.STATUS_NOW ? new Date(process.env.STATUS_NOW) : new Date();
 
 // Umbrales (documentados en status/v1/SCHEMA.md)
@@ -16,6 +19,8 @@ const DEGRADED_AFTER = 3; // respuestas degradadas consecutivas -> degraded
 const RECOVER_AFTER = 2; // OK consecutivos para cerrar
 const REOPEN_MINUTES = 30; // recaída dentro de esta ventana reabre el mismo incidente
 const HISTORY_DAYS = 90;
+const COMMIT_EVERY_MIN = 15; // sin cambio material, commit como mínimo cada 15 min...
+const COMMIT_SLACK_MIN = 3; // ...con holgura para el jitter del cron (pasadas cada 5 min)
 
 const SERVICES = [
   { id: 'api', group: 'platform', name: { en: 'API', es: 'API', ca: 'API', fr: 'API' } },
@@ -78,6 +83,15 @@ function readJson(file, fallback) {
   }
 }
 
+// Lectura tolerante (caché): si falta o está corrupta se ignora y se degrada a la rama de datos.
+function tryJson(file) {
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
 function writeJson(file, data) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.tmp`;
@@ -111,8 +125,21 @@ for (const line of fs.readFileSync(tsvPath, 'utf8').split('\n')) {
   if (id && ['ok', 'degraded', 'down', 'unknown'].includes(state)) results[id] = { state, ms: Number(ms) || 0 };
 }
 
-const state = readJson(STATE_FILE, { schemaVersion: 1, services: {} });
-const history = readJson(path.join(V1, 'history.json'), { schemaVersion: 1, days: HISTORY_DAYS, services: {} });
+let state = readJson(STATE_FILE, { schemaVersion: 1, services: {} });
+let history = readJson(path.join(V1, 'history.json'), { schemaVersion: 1, days: HISTORY_DAYS, services: {} });
+// Las pasadas sin commit dejan estado e histórico solo en la caché. Si la caché es más reciente
+// que la rama de datos se usa; si falta, expiró o está corrupta, se parte de la rama (se pierden
+// como mucho las muestras de las últimas pasadas sin commit; nunca se abre/cierra mal un incidente
+// porque todo cambio de incidente se commitea al momento).
+if (CACHE_DIR) {
+  const cs = tryJson(path.join(CACHE_DIR, 'internal', 'state.json'));
+  const ch = tryJson(path.join(CACHE_DIR, 'v1', 'history.json'));
+  const valid = cs && ch && cs.schemaVersion === 1 && cs.services && typeof cs.updatedAt === 'string' && ch.services;
+  if (valid && !(typeof state.updatedAt === 'string' && state.updatedAt >= cs.updatedAt)) {
+    state = cs;
+    history = ch;
+  }
+}
 const incidentsDoc = readJson(path.join(V1, 'incidents.json'), { schemaVersion: 1, incidents: [] });
 const overridesDoc = readJson(path.join(V1, 'overrides.json'), { schemaVersion: 1, overrides: [] });
 const incidents = incidentsDoc.incidents;
@@ -267,6 +294,23 @@ else if (statuses.includes('degraded')) overall = 'degraded';
 else if (statuses.includes('maintenance')) overall = 'maintenance';
 else if (statuses.includes('unknown')) overall = 'unknown';
 
+// ---- decisión de commit ----
+// Material = cambia lo que ve el público: overall, estado publicado de algún servicio o cualquier
+// incidente (abierto, actualizado, resuelto). Sin cambio material, commit cada ~15 min.
+const fingerprint = JSON.stringify({
+  overall,
+  services: out.map((x) => [x.id, x.status]),
+  incidents: incidentsDoc.incidents.map((i) => [i.id, i.status, i.impact, i.resolvedAt || null, (i.updates || []).length]),
+});
+const committed = state.committed;
+let decision = 'skip';
+if (!committed || !committed.at) decision = 'commit first';
+else if (committed.fingerprint !== fingerprint) decision = 'commit material';
+else if ((NOW.getTime() - Date.parse(committed.at)) / 60000 >= COMMIT_EVERY_MIN - COMMIT_SLACK_MIN) decision = 'commit due';
+if (decision !== 'skip') state.committed = { at: nowIso, fingerprint };
+state.updatedAt = nowIso;
+if (process.env.STATUS_DECISION_FILE) fs.writeFileSync(process.env.STATUS_DECISION_FILE, decision + '\n');
+
 writeJson(path.join(V1, 'status.json'), {
   schemaVersion: 1,
   generatedAt: nowIso,
@@ -278,9 +322,10 @@ writeJson(path.join(V1, 'status.json'), {
 });
 writeJson(path.join(V1, 'history.json'), history);
 writeJson(path.join(V1, 'incidents.json'), incidentsDoc);
+if (!fs.existsSync(path.join(V1, 'overrides.json'))) writeJson(path.join(V1, 'overrides.json'), overridesDoc);
 // Estado interno compacto: una línea por servicio (el array de latencias del día es largo).
 fs.mkdirSync(path.dirname(STATE_FILE), { recursive: true });
 const stateLines = Object.entries(state.services).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`);
-fs.writeFileSync(STATE_FILE, `{\n  "schemaVersion": 1,\n  "services": {\n${stateLines.join(',\n')}\n  }\n}\n`);
+fs.writeFileSync(STATE_FILE, `{\n  "schemaVersion": 1,\n  "updatedAt": ${JSON.stringify(state.updatedAt)},\n  "committed": ${JSON.stringify(state.committed || null)},\n  "services": {\n${stateLines.join(',\n')}\n  }\n}\n`);
 
-console.log('aggregate: ' + out.map((x) => `${x.id}=${x.status}`).join(' ') + ` overall=${overall}`);
+console.log('aggregate: ' + out.map((x) => `${x.id}=${x.status}`).join(' ') + ` overall=${overall} decision=${decision}`);
