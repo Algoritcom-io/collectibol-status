@@ -1,0 +1,29 @@
+name: Probe
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: status-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        env:
+          API_HEALTH_URL: ${{ secrets.API_HEALTH_URL }}
+          WS_HEALTH_URL: ${{ secrets.WS_HEALTH_URL }}
+          CDN_PROBE_URL: ${{ secrets.CDN_PROBE_URL }}
+          WEB_URL: ${{ secrets.WEB_URL }}
+        run: bash scripts/probe.sh "$RUNNER_TEMP/probe.tsv"
+      - name: Publish
+        run: bash scripts/publish.sh "$RUNNER_TEMP/probe.tsv"
