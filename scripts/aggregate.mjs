@@ -64,6 +64,12 @@ const TEXT = {
     ca: '{name} s’ha recuperat. Durada aproximada: {min} min.',
     fr: '{name} est rétabli. Durée approximative : {min} min.',
   },
+  noData: {
+    en: 'There is no monitoring data for this service; incident closed automatically.',
+    es: 'Sin datos de monitorización para este servicio; incidente cerrado automáticamente.',
+    ca: 'Sense dades de monitoratge per a aquest servei; incident tancat automàticament.',
+    fr: 'Aucune donnée de supervision pour ce service ; incident clôturé automatiquement.',
+  },
 };
 
 const RANK = { operational: 0, maintenance: 1, degraded: 2, outage: 3 };
@@ -241,6 +247,17 @@ function handleIncident(svc, s, ov) {
     open.durationMinutes = min;
     open.updates.push({ at: nowIso, status: 'resolved', source: 'auto', body: fill(TEXT.resolved, { name, min }) });
     s.lastIncident = { id: open.id, resolvedAt: nowIso };
+    s.incidentId = null;
+  } else if (open && s.auto === 'unknown') {
+    // Sonda sin configurar o sin datos: no se puede confirmar recuperación, pero tampoco dejar el
+    // incidente abierto para siempre. Se cierra con texto fijo y NO cuenta para la reapertura (<30 min):
+    // si luego vuelve a fallar, se abre uno nuevo al cruzar el umbral.
+    const min = Math.max(0, Math.round((NOW.getTime() - Date.parse(open.startedAt)) / 60000));
+    open.status = 'resolved';
+    open.resolvedAt = nowIso;
+    open.durationMinutes = min;
+    open.updates.push({ at: nowIso, status: 'resolved', source: 'auto', body: fill(TEXT.noData, { name }) });
+    s.lastIncident = null;
     s.incidentId = null;
   }
 }

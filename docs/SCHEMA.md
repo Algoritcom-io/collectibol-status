@@ -92,6 +92,7 @@ Todo lo demás es de las personas y no se toca: `title`, campos añadidos (p. ej
 - Para que el agregador deje de gestionar un incidente: cambiar `source` a `"manual"`.
 - Si alguien lo marca `resolved` a mano mientras el servicio sigue caído, no se vuelve a abrir para esa misma caída.
 - Recaída en menos de 30 min tras resolver: se reabre el mismo incidente (y se añade un update automático); pasados 30 min se abre uno nuevo.
+- Si el servicio pasa a `unknown` (sonda sin configurar o sin datos) con un incidente automático abierto, se cierra con un update automático de texto fijo («sin datos de monitorización…») y `resolvedAt`/`durationMinutes` rellenos. Ese cierre **no** habilita la reapertura de 30 min: si luego vuelve con fallos, se abre un incidente nuevo al cruzar el umbral. Los incidentes manuales no se tocan.
 
 ## overrides.json
 ```json

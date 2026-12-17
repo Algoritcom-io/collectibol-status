@@ -152,6 +152,40 @@ test('secret ausente -> unknown, sin racha ni incidente', () => {
   assert.equal(e.history().services.api.length, 0);
 });
 
+test('incidente auto abierto + secret ausente -> se cierra sin datos; si vuelve a fallar, incidente nuevo', () => {
+  const e = env();
+  for (let i = 0; i < 3; i++) e.run({ api: 'down' });
+  assert.equal(e.incidents()[0].status, 'investigating');
+  const firstId = e.incidents()[0].id;
+  e.run({ api: 'unknown' });
+  const inc = e.incidents().find((i) => i.id === firstId);
+  assert.equal(inc.status, 'resolved');
+  assert.ok(inc.resolvedAt);
+  assert.equal(typeof inc.durationMinutes, 'number');
+  const last = inc.updates.at(-1);
+  assert.equal(last.source, 'auto');
+  assert.match(last.body.es, /Sin datos de monitorización/);
+  for (const l of ['en', 'es', 'ca', 'fr']) assert.ok(last.body[l]);
+  assert.equal(e.svc('api').status, 'unknown');
+  // vuelve con fallos (dentro de 30 min): no reabre el cerrado, abre uno nuevo al cruzar el umbral
+  for (let i = 0; i < 3; i++) e.run({ api: 'down' });
+  const list = e.incidents();
+  assert.equal(list.length, 2);
+  assert.notEqual(list[0].id, firstId);
+  assert.equal(list[0].status, 'investigating');
+  assert.equal(list.find((i) => i.id === firstId).status, 'resolved');
+});
+
+test('incidente manual no se toca al pasar a unknown', () => {
+  const e = env();
+  for (let i = 0; i < 3; i++) e.run({ api: 'down' });
+  const inc = e.incidents()[0];
+  inc.source = 'manual';
+  e.write('v1/incidents.json', { schemaVersion: 1, incidents: [inc] });
+  e.run({ api: 'unknown' });
+  assert.equal(e.incidents()[0].status, 'investigating');
+});
+
 test('503 sostenido -> degraded tras 3; vuelve a operational tras 2 OK', () => {
   const e = env();
   e.run();
