@@ -36,7 +36,7 @@ Todas las fechas son UTC (ISO 8601, sufijo `Z`).
 - `status` y `overall`: `operational | degraded | outage | maintenance | unknown`.
 - `overall` = el peor de los servicios con este orden: `outage > degraded > maintenance > unknown > operational`.
 - `since`: último cambio del estado publicado de ese servicio.
-- `unknown`: la sonda no está configurada o aún no hay datos. El consumidor debe tratar un `generatedAt` con más de 30 min de antigüedad como `unknown`.
+- `unknown`: la sonda no está configurada o aún no hay datos. El consumidor debe tratar un `generatedAt` con más de 45 min de antigüedad como `unknown`.
 
 ## history.json
 ```json
@@ -126,6 +126,6 @@ Sonda: `api` y `realtime` → 200 = ok, 503 = degraded, otro/fallo = down. `cdn`
 `status/internal/state.json` es estado del agregador (rachas, incidente vinculado, muestras de latencia del día, huella del último commit). No es parte del contrato y no debe consumirse ni editarse a mano.
 
 ### Pasadas sin commit
-Las pasadas sin cambio material no commitean. Sus rachas de fallos y muestras (`ok`/`total`/p95 del día) se acumulan en `actions/cache` (`state.json` + `history.json`) y entran en la rama en el siguiente commit. Por eso `generatedAt` de `status.json` puede tener hasta ~15-20 min de antigüedad en condiciones normales (el umbral de obsoleto del consumidor, 30 min, lo cubre).
+Las pasadas sin cambio material no commitean. Sus rachas de fallos y muestras (`ok`/`total`/p95 del día) se acumulan en `actions/cache` (`state.json` + `history.json`) y entran en la rama en el siguiente commit. Por eso `generatedAt` de `status.json` puede tener hasta ~15-20 min de antigüedad en condiciones normales (el umbral de obsoleto del consumidor, 45 min, lo cubre con margen: 15 min de commit + jitter del cron + una pasada perdida).
 - Se usa la caché solo si su `updatedAt` es posterior al de la rama; si falta, expiró o está corrupta, se parte de la rama: se pierden como mucho las muestras de las últimas pasadas sin commit y la detección de una caída puede retrasarse, pero no se abre ni cierra un incidente erróneamente (todo cambio de incidente se commitea al momento).
 - La caché solo se actualiza si la pasada terminó bien (publicación o decisión de no commitear confirmada).
