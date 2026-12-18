@@ -5,8 +5,8 @@
     "api": [
       {
         "date": "2026-12-18",
-        "ok": 58,
-        "total": 58,
+        "ok": 60,
+        "total": 60,
         "p95Ms": 649,
         "worst": "operational"
       }
@@ -14,8 +14,8 @@
     "realtime": [
       {
         "date": "2026-12-18",
-        "ok": 58,
-        "total": 58,
+        "ok": 60,
+        "total": 60,
         "p95Ms": 649,
         "worst": "operational"
       }
@@ -23,18 +23,18 @@
     "cdn": [
       {
         "date": "2026-12-18",
-        "ok": 58,
-        "total": 58,
-        "p95Ms": 498,
+        "ok": 60,
+        "total": 60,
+        "p95Ms": 352,
         "worst": "operational"
       }
     ],
     "web": [
       {
         "date": "2026-12-18",
-        "ok": 58,
-        "total": 58,
-        "p95Ms": 2346,
+        "ok": 60,
+        "total": 60,
+        "p95Ms": 2216,
         "worst": "operational"
       }
     ]
