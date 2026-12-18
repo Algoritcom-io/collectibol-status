@@ -5,36 +5,36 @@
     "api": [
       {
         "date": "2026-12-18",
-        "ok": 18,
-        "total": 18,
-        "p95Ms": 574,
+        "ok": 20,
+        "total": 20,
+        "p95Ms": 683,
         "worst": "operational"
       }
     ],
     "realtime": [
       {
         "date": "2026-12-18",
-        "ok": 18,
-        "total": 18,
-        "p95Ms": 3870,
+        "ok": 20,
+        "total": 20,
+        "p95Ms": 644,
         "worst": "operational"
       }
     ],
     "cdn": [
       {
         "date": "2026-12-18",
-        "ok": 18,
-        "total": 18,
-        "p95Ms": 516,
+        "ok": 20,
+        "total": 20,
+        "p95Ms": 504,
         "worst": "operational"
       }
     ],
     "web": [
       {
         "date": "2026-12-18",
-        "ok": 18,
-        "total": 18,
-        "p95Ms": 2110,
+        "ok": 20,
+        "total": 20,
+        "p95Ms": 2076,
         "worst": "operational"
       }
     ]
