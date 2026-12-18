@@ -2,9 +2,41 @@
   "schemaVersion": 1,
   "days": 90,
   "services": {
-    "api": [],
-    "realtime": [],
-    "cdn": [],
-    "web": []
+    "api": [
+      {
+        "date": "2026-12-18",
+        "ok": 1,
+        "total": 1,
+        "p95Ms": 536,
+        "worst": "operational"
+      }
+    ],
+    "realtime": [
+      {
+        "date": "2026-12-18",
+        "ok": 1,
+        "total": 1,
+        "p95Ms": 571,
+        "worst": "operational"
+      }
+    ],
+    "cdn": [
+      {
+        "date": "2026-12-18",
+        "ok": 1,
+        "total": 1,
+        "p95Ms": 498,
+        "worst": "operational"
+      }
+    ],
+    "web": [
+      {
+        "date": "2026-12-18",
+        "ok": 1,
+        "total": 1,
+        "p95Ms": 1639,
+        "worst": "operational"
+      }
+    ]
   }
 }

@@ -1,25 +1,25 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-18T14:12:08Z",
-  "overall": "unknown",
+  "generatedAt": "2026-12-18T14:19:23Z",
+  "overall": "operational",
   "groups": [
     {
       "id": "platform",
       "services": [
         {
           "id": "api",
-          "status": "unknown",
-          "since": "2026-12-17T14:37:10Z"
+          "status": "operational",
+          "since": "2026-12-18T14:19:23Z"
         },
         {
           "id": "realtime",
-          "status": "unknown",
-          "since": "2026-12-17T14:37:10Z"
+          "status": "operational",
+          "since": "2026-12-18T14:19:23Z"
         },
         {
           "id": "cdn",
-          "status": "unknown",
-          "since": "2026-12-17T14:37:10Z"
+          "status": "operational",
+          "since": "2026-12-18T14:19:23Z"
         }
       ]
     },
@@ -28,8 +28,8 @@
       "services": [
         {
           "id": "web",
-          "status": "unknown",
-          "since": "2026-12-17T14:37:10Z"
+          "status": "operational",
+          "since": "2026-12-18T14:19:23Z"
         }
       ]
     }
