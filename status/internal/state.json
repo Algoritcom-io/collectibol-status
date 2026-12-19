@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T01:13:46Z",
-  "committed": {"at":"2026-12-19T01:13:46Z","fingerprint":"{\"overall\":\"operational\",\"services\":[[\"api\",\"operational\"],[\"realtime\",\"operational\"],[\"cdn\",\"operational\"],[\"web\",\"operational\"]],\"incidents\":[]}"},
+  "updatedAt": "2026-12-19T01:29:47Z",
+  "committed": {"at":"2026-12-19T01:29:47Z","fingerprint":"{\"overall\":\"operational\",\"services\":[[\"api\",\"operational\"],[\"realtime\",\"operational\"],[\"cdn\",\"operational\"],[\"web\",\"operational\"]],\"incidents\":[]}"},
   "services": {
-    "api": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":79,"up":79,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-19","ms":[522,309,518,238,503,500]}},
-    "realtime": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":79,"up":79,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-19","ms":[549,345,571,392,539,600]}},
-    "cdn": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":79,"up":79,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-19","ms":[54,34,53,162,110,47]}},
-    "web": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":79,"up":79,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-19","ms":[2484,1404,1060,1777,1523,2042]}}
+    "api": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":81,"up":81,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-19","ms":[522,309,518,238,503,500,405,434]}},
+    "realtime": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":81,"up":81,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-19","ms":[549,345,571,392,539,600,398,498]}},
+    "cdn": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":81,"up":81,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-19","ms":[54,34,53,162,110,47,127,103]}},
+    "web": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":81,"up":81,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-19","ms":[2484,1404,1060,1777,1523,2042,1863,1704]}}
   }
 }
