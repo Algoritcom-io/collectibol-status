@@ -5,36 +5,64 @@
     "api": [
       {
         "date": "2026-12-18",
-        "ok": 72,
-        "total": 72,
+        "ok": 73,
+        "total": 73,
         "p95Ms": 649,
+        "worst": "operational"
+      },
+      {
+        "date": "2026-12-19",
+        "ok": 1,
+        "total": 1,
+        "p95Ms": 522,
         "worst": "operational"
       }
     ],
     "realtime": [
       {
         "date": "2026-12-18",
-        "ok": 72,
-        "total": 72,
+        "ok": 73,
+        "total": 73,
         "p95Ms": 649,
+        "worst": "operational"
+      },
+      {
+        "date": "2026-12-19",
+        "ok": 1,
+        "total": 1,
+        "p95Ms": 549,
         "worst": "operational"
       }
     ],
     "cdn": [
       {
         "date": "2026-12-18",
-        "ok": 72,
-        "total": 72,
+        "ok": 73,
+        "total": 73,
         "p95Ms": 352,
+        "worst": "operational"
+      },
+      {
+        "date": "2026-12-19",
+        "ok": 1,
+        "total": 1,
+        "p95Ms": 54,
         "worst": "operational"
       }
     ],
     "web": [
       {
         "date": "2026-12-18",
-        "ok": 72,
-        "total": 72,
+        "ok": 73,
+        "total": 73,
         "p95Ms": 2218,
+        "worst": "operational"
+      },
+      {
+        "date": "2026-12-19",
+        "ok": 1,
+        "total": 1,
+        "p95Ms": 2484,
         "worst": "operational"
       }
     ]
