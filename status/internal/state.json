@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T00:50:25Z",
-  "committed": {"at":"2026-12-21T00:50:25Z","fingerprint":"{\"overall\":\"operational\",\"services\":[[\"api\",\"operational\"],[\"realtime\",\"operational\"],[\"cdn\",\"operational\"],[\"web\",\"operational\"]],\"incidents\":[]}"},
+  "updatedAt": "2026-12-21T01:05:08Z",
+  "committed": {"at":"2026-12-21T01:05:08Z","fingerprint":"{\"overall\":\"operational\",\"services\":[[\"api\",\"operational\"],[\"realtime\",\"operational\"],[\"cdn\",\"operational\"],[\"web\",\"operational\"]],\"incidents\":[]}"},
   "services": {
-    "api": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":407,"up":407,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-21","ms":[504,445]}},
-    "realtime": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":407,"up":407,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-21","ms":[487,495]}},
-    "cdn": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":407,"up":407,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-21","ms":[189,119]}},
-    "web": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":407,"up":407,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-21","ms":[1690,1385]}}
+    "api": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":1,"deg":0,"ok":0,"up":0,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-21","ms":[504,445]}},
+    "realtime": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":408,"up":408,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-21","ms":[487,495,543]}},
+    "cdn": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":408,"up":408,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-21","ms":[189,119,113]}},
+    "web": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":1,"deg":0,"ok":0,"up":0,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-21","ms":[1690,1385]}}
   }
 }
