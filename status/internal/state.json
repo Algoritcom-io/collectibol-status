@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T03:48:30Z",
-  "committed": {"at":"2026-12-22T03:48:30Z","fingerprint":"{\"overall\":\"operational\",\"services\":[[\"api\",\"operational\"],[\"realtime\",\"operational\"],[\"cdn\",\"operational\"],[\"web\",\"operational\"]],\"incidents\":[]}"},
+  "updatedAt": "2026-12-22T04:08:14Z",
+  "committed": {"at":"2026-12-22T04:08:14Z","fingerprint":"{\"overall\":\"operational\",\"services\":[[\"api\",\"operational\"],[\"realtime\",\"operational\"],[\"cdn\",\"operational\"],[\"web\",\"operational\"]],\"incidents\":[]}"},
   "services": {
-    "api": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":172,"up":172,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-22","ms":[506,399,430,573,566,607,530,467,660,961,655,624,430,584,263,767,440,393,529,561,426,597]}},
-    "realtime": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":580,"up":580,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-22","ms":[563,365,518,656,634,659,549,515,614,621,583,615,438,555,387,560,387,387,564,573,395,652]}},
-    "cdn": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":580,"up":580,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-22","ms":[81,94,72,93,177,100,144,146,40,102,29,91,152,49,172,189,29,117,78,114,99,112]}},
-    "web": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":172,"up":172,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-22","ms":[1387,1758,800,1296,1568,1638,1084,1603,882,1480,2081,1061,723,1717,1188,1781,1528,1035,1901,2015,1211,2268]}}
+    "api": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":174,"up":174,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-22","ms":[506,399,430,573,566,607,530,467,660,961,655,624,430,584,263,767,440,393,529,561,426,597,448,304]}},
+    "realtime": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":582,"up":582,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-22","ms":[563,365,518,656,634,659,549,515,614,621,583,615,438,555,387,560,387,387,564,573,395,652,510,349]}},
+    "cdn": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":582,"up":582,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-22","ms":[81,94,72,93,177,100,144,146,40,102,29,91,152,49,172,189,29,117,78,114,99,112,118,41]}},
+    "web": {"auto":"operational","published":"operational","since":"2026-12-18T14:19:23Z","down":0,"deg":0,"ok":174,"up":174,"incidentId":null,"ack":false,"lastIncident":null,"day":{"date":"2026-12-22","ms":[1387,1758,800,1296,1568,1638,1084,1603,882,1480,2081,1061,723,1717,1188,1781,1528,1035,1901,2015,1211,2268,1616,1246]}}
   }
 }
