@@ -54,8 +54,8 @@
       },
       {
         "date": "2026-12-25",
-        "ok": 40,
-        "total": 40,
+        "ok": 42,
+        "total": 42,
         "p95Ms": 673,
         "worst": "operational"
       }
@@ -112,8 +112,8 @@
       },
       {
         "date": "2026-12-25",
-        "ok": 40,
-        "total": 40,
+        "ok": 42,
+        "total": 42,
         "p95Ms": 605,
         "worst": "operational"
       }
@@ -170,8 +170,8 @@
       },
       {
         "date": "2026-12-25",
-        "ok": 40,
-        "total": 40,
+        "ok": 42,
+        "total": 42,
         "p95Ms": 179,
         "worst": "operational"
       }
@@ -228,8 +228,8 @@
       },
       {
         "date": "2026-12-25",
-        "ok": 40,
-        "total": 40,
+        "ok": 42,
+        "total": 42,
         "p95Ms": 2021,
         "worst": "operational"
       }
