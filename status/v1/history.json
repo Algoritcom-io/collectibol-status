@@ -82,9 +82,9 @@
       },
       {
         "date": "2026-12-29",
-        "ok": 39,
-        "total": 39,
-        "p95Ms": 623,
+        "ok": 41,
+        "total": 41,
+        "p95Ms": 604,
         "worst": "operational"
       }
     ],
@@ -168,9 +168,9 @@
       },
       {
         "date": "2026-12-29",
-        "ok": 39,
-        "total": 39,
-        "p95Ms": 663,
+        "ok": 41,
+        "total": 41,
+        "p95Ms": 639,
         "worst": "operational"
       }
     ],
@@ -254,9 +254,9 @@
       },
       {
         "date": "2026-12-29",
-        "ok": 39,
-        "total": 39,
-        "p95Ms": 284,
+        "ok": 41,
+        "total": 41,
+        "p95Ms": 214,
         "worst": "operational"
       }
     ],
@@ -340,9 +340,9 @@
       },
       {
         "date": "2026-12-29",
-        "ok": 39,
-        "total": 39,
-        "p95Ms": 2222,
+        "ok": 41,
+        "total": 41,
+        "p95Ms": 2045,
         "worst": "operational"
       }
     ]
